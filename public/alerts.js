@@ -12,6 +12,4 @@ function analyse(me, f) {
   const level = near(5, 300) ? 'warning' : near(10, 600) ? 'caution' : 'traffic';
   return { ...f, km, bearing, vert, level };
 }
-
-
 if (typeof module !== 'undefined') module.exports = { analyse };

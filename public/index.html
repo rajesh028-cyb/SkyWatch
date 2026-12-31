@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07131f">
+  <title>SkyWatch Trainer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <a class="brand" href="/" aria-label="SkyWatch Trainer home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" focusable="false">
+            <path d="M15 2.5a1 1 0 0 1 2 0l1.7 11 9.5 5.2v2.5l-9.2-2.8.8 6.1 3.2 2v2l-5-1.2-5 1.2v-2l3.2-2 .8-6.1-9.2 2.8v-2.5l9.5-5.2L15 2.5Z"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="eyebrow">FLIGHT AWARENESS / TRAINING</span>
+          <span class="brand-title">SkyWatch <span>Trainer</span></span>
+        </span>
+      </a>
+      <div class="monitor-badge"><span class="live-dot"></span>Traffic monitor</div>
+    </header>
+
+    <section class="safety-note" aria-label="Safety notice">
+      <span class="notice-icon" aria-hidden="true">!</span>
+      <p><strong>Training aid only.</strong> It cannot see every aircraft. Keep looking outside and follow your instructor and ATC.</p>
+    </section>
+
+    <div id="status" class="status-banner" role="status" aria-live="polite">Starting…</div>
+
+    <main class="dashboard">
+      <section class="panel radar-panel" aria-labelledby="radar-title">
+        <header class="panel-heading">
+          <div>
+            <p class="eyebrow">SITUATIONAL AWARENESS</p>
+            <h2 id="radar-title">Nearby traffic</h2>
+            <p class="panel-subtitle">Aircraft within your 20 km radius</p>
+          </div>
+          <span class="range-badge"><span aria-hidden="true">◎</span> 20 km range</span>
+        </header>
+
+        <div class="radar-stage">
+          <canvas id="radar" width="700" height="700" aria-label="North-up traffic radar showing your position and nearby aircraft">
+            Traffic radar. Use the traffic list for aircraft details.
+          </canvas>
+        </div>
+
+        <div class="radar-footer">
+          <span><i class="legend-swatch warning"></i>Close</span>
+          <span><i class="legend-swatch caution"></i>Nearby</span>
+          <span><i class="legend-swatch traffic"></i>Traffic</span>
+          <span class="north-up"><span aria-hidden="true">↑</span> North up</span>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <section class="panel settings-panel" aria-labelledby="settings-title">
+          <header class="panel-heading compact-heading">
+            <div>
+              <p class="eyebrow">YOUR POSITION</p>
+              <h2 id="settings-title">Radar settings</h2>
+            </div>
+            <span class="settings-icon" aria-hidden="true">⌖</span>
+          </header>
+
+          <div class="controls">
+            <label for="lat">Latitude
+              <input id="lat" type="number" step="any" value="17.45" inputmode="decimal">
+            </label>
+            <label for="lon">Longitude
+              <input id="lon" type="number" step="any" value="78.47" inputmode="decimal">
+            </label>
+            <label for="alt">Altitude above sea level (m)
+              <input id="alt" type="number" value="1000" inputmode="numeric">
+            </label>
+            <label class="demo-toggle" for="demo">
+              <input id="demo" type="checkbox" checked>
+              <span class="toggle-copy"><strong>Demo traffic</strong><small>Use simulated aircraft</small></span>
+            </label>
+            <button id="gps" type="button"><span aria-hidden="true">⌖</span> Use my location</button>
+          </div>
+        </section>
+
+        <section class="panel traffic-panel" aria-labelledby="traffic-title">
+          <header class="panel-heading compact-heading">
+            <div>
+              <p class="eyebrow">LIVE OVERVIEW</p>
+              <h2 id="traffic-title">Traffic list</h2>
+            </div>
+            <span id="traffic-count" class="traffic-count" aria-label="Aircraft count">00</span>
+          </header>
+          <ul id="list" class="traffic-list" aria-live="polite"></ul>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="app-footer">For training awareness only <span aria-hidden="true">·</span> Never rely on this display to avoid traffic.</footer>
+  </div>
+
+  <script src="alerts.js"></script>
+  <script src="radar.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

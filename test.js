@@ -2,7 +2,6 @@ const assert = require('assert');
 const { analyse } = require('./public/alerts');
 const { parse } = require('./server/flights');
 const me = { lat: 17, lon: 78, alt: 1000 };
-
 assert.equal(analyse(me, { lat: 17.02, lon: 78, alt: 1100 }).level, 'warning');
 assert.equal(analyse(me, { lat: 17.07, lon: 78, alt: 1500 }).level, 'caution');
 assert.equal(analyse(me, { lat: 17.02, lon: 78, alt: 5000 }).level, 'traffic');
