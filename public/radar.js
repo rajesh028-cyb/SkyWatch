@@ -1,5 +1,5 @@
 // North-up radar, 20 km radius, student in the centre
-const COLORS = { warning: '#ff6f7d', caution: '#f5bc54', traffic: '#70c4f2' };
+const COLORS = { warning: '#bd394c', caution: '#9c6100', traffic: '#18749a' };
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let radarCanvas;
 let radarFlights = [];
@@ -18,8 +18,8 @@ function renderRadar(time) {
   c.clearRect(0, 0, s, s);
 
   const bg = c.createRadialGradient(m, m, 12, m, m, radius + 24);
-  bg.addColorStop(0, '#0b1116');
-  bg.addColorStop(1, '#05090d');
+  bg.addColorStop(0, '#edf4f6');
+  bg.addColorStop(1, '#e1ebef');
   c.fillStyle = bg;
   c.beginPath();
   c.arc(m, m, radius + 24, 0, Math.PI * 2);
@@ -30,8 +30,8 @@ function renderRadar(time) {
   c.arc(m, m, radius, 0, Math.PI * 2);
   c.clip();
   const sweep = c.createRadialGradient(m, m, 0, m, m, radius);
-  sweep.addColorStop(0, 'rgba(82, 216, 194, .10)');
-  sweep.addColorStop(1, 'rgba(82, 216, 194, .015)');
+  sweep.addColorStop(0, 'rgba(8, 124, 114, .11)');
+  sweep.addColorStop(1, 'rgba(8, 124, 114, .02)');
   c.fillStyle = sweep;
   c.beginPath();
   c.moveTo(m, m);
@@ -40,7 +40,7 @@ function renderRadar(time) {
   c.fill();
   c.restore();
 
-  c.strokeStyle = 'rgba(87, 139, 165, .16)';
+  c.strokeStyle = 'rgba(65, 100, 115, .16)';
   c.lineWidth = 1;
   c.beginPath();
   c.moveTo(m, m - radius);
@@ -53,13 +53,13 @@ function renderRadar(time) {
     const ring = km * scale;
     c.beginPath();
     c.arc(m, m, ring, 0, Math.PI * 2);
-    c.strokeStyle = km === 20 ? 'rgba(91, 158, 183, .6)' : 'rgba(79, 125, 151, .42)';
+    c.strokeStyle = km === 20 ? 'rgba(66, 118, 136, .68)' : 'rgba(72, 113, 129, .45)';
     c.lineWidth = km === 20 ? 1.6 : 1.2;
     c.stroke();
     c.font = '12px system-ui, sans-serif';
     c.textAlign = 'left';
     c.textBaseline = 'top';
-    c.fillStyle = '#90aabd';
+    c.fillStyle = '#526a76';
     c.fillText(km + ' km', m + 8, m - ring + 5);
   }
 
@@ -70,7 +70,7 @@ function renderRadar(time) {
     c.beginPath();
     c.moveTo(m + Math.sin(angle) * inner, m - Math.cos(angle) * inner);
     c.lineTo(m + Math.sin(angle) * outer, m - Math.cos(angle) * outer);
-    c.strokeStyle = 'rgba(129, 173, 194, .55)';
+    c.strokeStyle = 'rgba(84, 120, 136, .58)';
     c.lineWidth = 1;
     c.stroke();
   }
@@ -78,22 +78,22 @@ function renderRadar(time) {
   c.font = '700 12px system-ui, sans-serif';
   c.textAlign = 'center';
   c.textBaseline = 'middle';
-  c.fillStyle = '#b7d0de';
+  c.fillStyle = '#314a57';
   c.fillText('N', m, 20);
-  c.fillStyle = '#7390a2';
+  c.fillStyle = '#687e89';
   c.fillText('E', m + radius + 19, m);
   c.fillText('S', m, m + radius + 19);
   c.fillText('W', m - radius - 19, m);
 
   c.beginPath();
   c.arc(m, m, 13, 0, Math.PI * 2);
-  c.fillStyle = 'rgba(82, 216, 194, .12)';
+  c.fillStyle = 'rgba(8, 124, 114, .12)';
   c.fill();
-  drawAircraft(c, m, m, 0, '#dffaf5', .68, 0, false);
+  drawAircraft(c, m, m, 0, '#087c72', .68, 0, false);
   c.font = '700 9px system-ui, sans-serif';
   c.textAlign = 'center';
   c.textBaseline = 'top';
-  c.fillStyle = '#9edfd5';
+  c.fillStyle = '#08675f';
   c.fillText('YOU', m, m + 16);
 
   for (const flight of radarFlights) {
@@ -111,9 +111,9 @@ function renderRadar(time) {
     c.textBaseline = 'middle';
     c.lineWidth = 3;
     c.lineJoin = 'round';
-    c.strokeStyle = '#05090d';
+    c.strokeStyle = '#edf4f6';
     c.strokeText(flight.id, labelX, y);
-    c.fillStyle = '#e6f0f5';
+    c.fillStyle = '#243843';
     c.fillText(flight.id, labelX, y);
   }
 
