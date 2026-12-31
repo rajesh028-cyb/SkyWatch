@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkyWatch Trainer</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<h1>SkyWatch Trainer</h1>
+<p class="note">Training aid only. It cannot see every aircraft. Keep looking outside and follow your instructor and ATC.</p>
+<div class="controls">
+  <label>Latitude <input id="lat" type="number" step="any" value="17.45"></label>
+  <label>Longitude <input id="lon" type="number" step="any" value="78.47"></label>
+  <label>Your altitude above sea level (m) <input id="alt" type="number" value="1000"></label>
+  <label><input id="demo" type="checkbox" checked> Demo traffic</label>
+  <button id="gps">Use my location</button>
+</div>
+<div id="status" role="status">Starting…</div>
+<canvas id="radar" width="700" height="700" aria-label="Traffic radar"></canvas>
+<ul id="list"></ul>
+<script src="alerts.js"></script><script src="radar.js"></script><script src="app.js"></script>
+</body></html>

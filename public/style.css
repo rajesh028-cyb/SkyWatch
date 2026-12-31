@@ -1,0 +1,11 @@
+body{margin:0 auto;padding:16px;max-width:700px;background:#0d1b2a;color:#eef4fa;font-family:system-ui,sans-serif}
+.note{color:#ffc233}
+.controls{display:flex;flex-wrap:wrap;gap:10px}
+input[type=number]{width:100px}
+input,button{font:inherit;padding:6px}
+canvas{width:100%;height:auto}
+#status{margin:14px 0;padding:12px;border:2px solid #35516b;font-weight:600}
+#status.warning{background:#a3152a}
+#status.caution,#status.error{background:#7a5600}
+li{margin:6px 0}
+li.warning{color:#ff4d5e}li.caution{color:#ffc233}
