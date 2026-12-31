@@ -18,8 +18,8 @@ function renderRadar(time) {
   c.clearRect(0, 0, s, s);
 
   const bg = c.createRadialGradient(m, m, 12, m, m, radius + 24);
-  bg.addColorStop(0, '#0c2030');
-  bg.addColorStop(1, '#081722');
+  bg.addColorStop(0, '#0b1116');
+  bg.addColorStop(1, '#05090d');
   c.fillStyle = bg;
   c.beginPath();
   c.arc(m, m, radius + 24, 0, Math.PI * 2);
@@ -111,7 +111,7 @@ function renderRadar(time) {
     c.textBaseline = 'middle';
     c.lineWidth = 3;
     c.lineJoin = 'round';
-    c.strokeStyle = '#081722';
+    c.strokeStyle = '#05090d';
     c.strokeText(flight.id, labelX, y);
     c.fillStyle = '#e6f0f5';
     c.fillText(flight.id, labelX, y);
